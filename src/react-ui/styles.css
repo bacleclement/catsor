@@ -1,0 +1,681 @@
+/**
+ * Styles for the Code Search Agent webview
+ * 
+ * Uses CSS variables for VS Code theme integration
+ */
+
+:root {
+  --vscode-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --border-radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-editor-background);
+  padding: var(--spacing-md);
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.subtitle {
+  color: var(--vscode-descriptionForeground);
+  font-size: 14px;
+}
+
+/* Status Bar */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background-color: var(--vscode-sideBar-background);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-connected {
+  background-color: #4caf50;
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+}
+
+.status-disconnected {
+  background-color: #f44336;
+}
+
+.status-checking {
+  background-color: #ff9800;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.status-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vscode-descriptionForeground);
+}
+
+/* Buttons */
+button {
+  font-family: var(--vscode-font-family);
+  font-size: 13px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  transition: background-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.index-button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: linear-gradient(135deg, var(--vscode-button-background) 0%, var(--vscode-button-hoverBackground) 100%);
+  color: var(--vscode-button-foreground);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s;
+}
+
+.index-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.index-button .button-icon {
+  font-size: 16px;
+}
+
+.index-button .button-text {
+  font-size: 13px;
+}
+
+/* Chat Input Container - Fixed at bottom */
+.chat-input-container {
+  position: sticky;
+  bottom: 0;
+  padding: var(--spacing-md) 0;
+  background-color: var(--vscode-editor-background);
+  border-top: 1px solid var(--vscode-panel-border);
+  margin-top: auto;
+}
+
+.chat-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background-color: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border);
+  border-radius: 24px;
+  padding: var(--spacing-xs);
+  transition: border-color 0.2s;
+}
+
+.chat-input-wrapper:focus-within {
+  border-color: var(--vscode-focusBorder);
+  box-shadow: 0 0 0 1px var(--vscode-focusBorder);
+}
+
+.chat-input {
+  flex: 1;
+  font-family: var(--vscode-font-family);
+  font-size: 14px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  background: transparent;
+  color: var(--vscode-input-foreground);
+  outline: none;
+}
+
+.chat-input::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+.chat-send-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 18px;
+}
+
+.chat-send-button:hover:not(:disabled) {
+  background-color: var(--vscode-button-hoverBackground);
+  transform: scale(1.05);
+}
+
+.chat-send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.send-icon {
+  transform: translateX(1px);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Error Box */
+.error-box {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  background-color: var(--vscode-inputValidation-errorBackground);
+  border-left: 4px solid var(--vscode-inputValidation-errorBorder);
+  border-radius: var(--border-radius);
+}
+
+.error-help {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--vscode-inputValidation-errorBorder);
+}
+
+.error-help code {
+  display: block;
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background-color: var(--vscode-textCodeBlock-background);
+  border-radius: var(--border-radius);
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}
+
+/* Welcome Chat Screen */
+.welcome-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  min-height: 50vh;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.welcome-icon {
+  font-size: 64px;
+  margin-bottom: var(--spacing-md);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.welcome-chat h2 {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: var(--spacing-lg);
+  color: var(--vscode-foreground);
+}
+
+.example-questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-width: 500px;
+}
+
+.example-questions p {
+  font-size: 13px;
+  color: var(--vscode-descriptionForeground);
+  margin-bottom: var(--spacing-xs);
+}
+
+.question-chip {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border);
+  border-radius: 16px;
+  font-size: 13px;
+  color: var(--vscode-foreground);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.question-chip:hover {
+  background-color: var(--vscode-list-hoverBackground);
+  border-color: var(--vscode-focusBorder);
+  transform: translateX(4px);
+}
+
+/* Chat Messages Container */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Message Bubbles */
+.message {
+  animation: slideIn 0.3s ease-out;
+  max-width: 85%;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-user {
+  align-self: flex-end;
+}
+
+.message-user .message-content {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: 18px 18px 4px 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.message-agent {
+  align-self: flex-start;
+  width: 100%;
+}
+
+.message-agent .message-content {
+  background-color: var(--vscode-sideBar-background);
+  padding: var(--spacing-lg);
+  border-radius: 4px 18px 18px 18px;
+  border-left: 3px solid var(--vscode-focusBorder);
+}
+
+/* Thinking Loader */
+.thinking-loader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--vscode-sideBar-background);
+  border-radius: 18px;
+  width: fit-content;
+}
+
+.thinking-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.thinking-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--vscode-foreground);
+  animation: bounce 1.4s ease-in-out infinite;
+}
+
+.thinking-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.thinking-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thinking-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  30% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+.thinking-text {
+  font-size: 13px;
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+}
+
+/* Error Message */
+.message-error {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--vscode-inputValidation-errorBackground);
+  border-left: 4px solid var(--vscode-inputValidation-errorBorder);
+  border-radius: var(--border-radius);
+  animation: slideIn 0.3s ease-out;
+}
+
+.error-icon {
+  font-size: 24px;
+}
+
+.error-content strong {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  color: var(--vscode-errorForeground);
+}
+
+.error-content p {
+  color: var(--vscode-foreground);
+  font-size: 13px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Plan View - Checkbox Style */
+.plan-view {
+  margin-bottom: var(--spacing-md);
+}
+
+.plan-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.plan-step {
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: background-color 0.2s;
+}
+
+.plan-step:hover {
+  background-color: var(--vscode-list-hoverBackground);
+}
+
+/* Checkbox Line */
+.step-checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.step-checkbox {
+  font-size: 18px;
+  line-height: 1;
+  width: 20px;
+  text-align: center;
+}
+
+/* Checkbox Colors */
+.step-checkbox.status-completed {
+  color: #4caf50;
+}
+
+.step-checkbox.status-failed {
+  color: #f44336;
+}
+
+.step-checkbox.status-in_progress {
+  color: #2196f3;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.step-checkbox.status-pending {
+  color: var(--vscode-descriptionForeground);
+  opacity: 0.6;
+}
+
+.step-title {
+  font-size: 15px;
+  font-weight: 400;
+  flex: 1;
+}
+
+.status-completed .step-title {
+  text-decoration: line-through;
+  color: var(--vscode-descriptionForeground);
+}
+
+.status-in_progress .step-title {
+  font-weight: 500;
+  color: var(--vscode-foreground);
+}
+
+/* Tool Calls */
+.step-details {
+  margin-left: 28px;
+  margin-top: var(--spacing-xs);
+  padding-left: var(--spacing-md);
+  border-left: 2px solid var(--vscode-panel-border);
+}
+
+.tool-calls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.tool-call {
+  font-size: 13px;
+  color: var(--vscode-descriptionForeground);
+  line-height: 1.5;
+}
+
+.tool-call-header {
+  padding: var(--spacing-xs);
+}
+
+.tool-call-header strong {
+  color: var(--vscode-textLink-foreground);
+  font-weight: 600;
+}
+
+.tool-call-header code {
+  background-color: var(--vscode-textCodeBlock-background);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  color: var(--vscode-foreground);
+}
+
+/* Step Summary */
+.step-summary {
+  margin-left: 28px;
+  margin-top: var(--spacing-xs);
+  font-size: 13px;
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+  padding-left: var(--spacing-md);
+}
+
+/* Result View */
+.result-view {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 2px solid var(--vscode-panel-border);
+  animation: fadeIn 0.4s ease-in;
+}
+
+.result-view h2 {
+  margin-bottom: var(--spacing-md);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vscode-foreground);
+}
+
+.result-content {
+  padding: var(--spacing-md);
+  background-color: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px solid var(--vscode-panel-border);
+}
+
+.result-heading {
+  font-size: 18px;
+  margin: var(--spacing-lg) 0 var(--spacing-md) 0;
+  color: var(--vscode-foreground);
+  font-weight: 600;
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.result-heading:first-child {
+  margin-top: 0;
+}
+
+.result-subheading {
+  font-size: 14px;
+  margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+  color: var(--vscode-textLink-foreground);
+  font-weight: 500;
+}
+
+.result-paragraph {
+  margin-bottom: var(--spacing-md);
+  color: var(--vscode-foreground);
+  line-height: 1.6;
+}
+
+/* Enhanced Result Labels (for scores, distances, etc.) */
+.result-label {
+  margin: var(--spacing-sm) 0;
+  padding: var(--spacing-xs) 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.result-label strong {
+  color: var(--vscode-foreground);
+  min-width: 100px;
+}
+
+.result-label span {
+  color: var(--vscode-descriptionForeground);
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+}
+
+/* Score Bar Styling */
+.result-label:has(span:contains('█')) span {
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: var(--vscode-charts-green);
+}
+
+.code-block {
+  margin: var(--spacing-md) 0;
+  padding: var(--spacing-md);
+  background-color: var(--vscode-textCodeBlock-background);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  border: 1px solid var(--vscode-panel-border);
+  position: relative;
+}
+
+.code-block code {
+  color: var(--vscode-textPreformat-foreground);
+}
+
+/* Footer */
+.footer {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--vscode-panel-border);
+  text-align: center;
+  color: var(--vscode-descriptionForeground);
+}
+

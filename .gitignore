@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.map
+.DS_Store
+.env
+chroma_data/
+.launch.json

@@ -1,0 +1,61 @@
+{
+  "name": "vscode-code-search-agent",
+  "displayName": "Code Search Agent",
+  "description": "Educational VS Code extension demonstrating code search with Chroma vector database",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:codeSearchAgent.start",
+    "onCommand:codeSearchAgent.indexRepo"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeSearchAgent.start",
+        "title": "Code Search Agent: Ask Question"
+      },
+      {
+        "command": "codeSearchAgent.indexRepo",
+        "title": "Code Search Agent: Index Repository"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "npm run compile:extension && npm run compile:webview",
+    "compile:extension": "tsc -p ./tsconfig.extension.json",
+    "compile:webview": "vite build",
+    "watch": "tsc -watch -p ./tsconfig.extension.json",
+    "watch:webview": "vite build --watch",
+    "dev": "vite",
+    "ingest": "ts-node scripts/chunk-and-ingest.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@types/vscode": "^1.85.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10"
+  },
+  "dependencies": {
+    "chromadb": "^1.8.1",
+    "chromadb-default-embed": "^2.14.0",
+    "ignore": "^5.3.0",
+    "openai": "^4.104.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tiktoken": "^1.0.10",
+    "tree-sitter": "^0.21.0",
+    "tree-sitter-typescript": "^0.21.0",
+    "ts-node": "^10.9.2",
+    "zod": "^3.22.4"
+  }
+}
