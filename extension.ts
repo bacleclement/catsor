@@ -143,7 +143,6 @@ async function indexWorkspace(): Promise<void> {
         let indexed = 0;
         let totalChunks = 0;
 
-        // Process each file
         for (const file of files) {
           progress.report({
             increment: (1 / files.length) * 100,
@@ -209,7 +208,6 @@ async function findTypeScriptFiles(workspacePath: string): Promise<string[]> {
           walk(fullPath);
         }
       } else if (entry.isFile()) {
-        // Include .ts and .tsx, but exclude .d.ts declaration files
         if (
           (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")) &&
           !entry.name.endsWith(".d.ts")

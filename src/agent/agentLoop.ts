@@ -38,7 +38,7 @@ export class Agent {
     this.executionLog = [];
     this.log(`Starting agent execution for query: "${query}"`);
 
-    let plan = await this.generatePlan(query, 3);
+    let plan = await this.generatePlan(query);
     const outcomes: StepOutcome[] = [];
     const allSteps = [...plan.steps];
 
@@ -65,8 +65,6 @@ export class Agent {
 
       step.status = outcome.status === 'success' ? 'completed' : 'failed';
       step.result = outcome;
-      
-      this.log(`Step ${step.id} completed: ${outcome.status}`);
       
       this.notifyProgress({ ...plan, steps: allSteps });
 

@@ -77,6 +77,33 @@ export class AgentTools {
     }
   }
 
+  async regexSearch(pattern: string, documents: string[]): Promise<ToolResult> {
+    try {
+      const regex = new RegExp(pattern, 'gi');
+      const matches: Array<{ document: string; matches: string[] }> = [];
+
+      for (const doc of documents) {
+        const found = doc.match(regex);
+        if (found && found.length > 0) {
+          matches.push({
+            document: doc,
+            matches: found,
+          });
+        }
+      }
+
+      return {
+        success: true,
+        data: matches,
+      };
+    } catch (error) {
+      return {
+        success: false,
+        error: `Invalid regex pattern: ${error}`,
+      };
+    }
+  }
+
   async getFullFile(filePath: string): Promise<ToolResult> {
     try {
       const results = await this.chromaService.getFileChunks(filePath);
@@ -113,42 +140,6 @@ export class AgentTools {
         error: String(error),
       };
     }
-  }
-
-  async regexSearch(pattern: string, documents: string[]): Promise<ToolResult> {
-    try {
-      const regex = new RegExp(pattern, 'gi');
-      const matches: Array<{ document: string; matches: string[] }> = [];
-
-      for (const doc of documents) {
-        const found = doc.match(regex);
-        if (found && found.length > 0) {
-          matches.push({
-            document: doc,
-            matches: found,
-          });
-        }
-      }
-
-      return {
-        success: true,
-        data: matches,
-      };
-    } catch (error) {
-      return {
-        success: false,
-        error: `Invalid regex pattern: ${error}`,
-      };
-    }
-  }
-
-  static getAvailableTools(): string[] {
-    return [
-      'semantic_search - Find code by meaning/intent',
-      'symbol_search - Find code by exact name',
-      'get_full_file - Get complete file content',
-      'regex_search - Pattern matching in results',
-    ];
   }
 
   static getToolDefinitions() {
@@ -207,6 +198,8 @@ export class AgentTools {
         return this.symbolSearch(args.symbolName);
       case 'get_full_file':
         return this.getFullFile(args.filePath);
+      case 'regex_search':
+        return this.regexSearch(args.pattern, args.documents);
       default:
         return { success: false, error: `Unknown tool: ${name}` };
     }
